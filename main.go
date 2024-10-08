@@ -30,11 +30,11 @@ func main() {
 
 	listener, err := net.Listen("tcp", port)
 	if err != nil {
-		log.Fatalf("unable to start server: %s", err.Error())
+		log.Fatalf("Unable to start server: %s", err.Error())
 	}
 
 	defer listener.Close()
-	log.Printf("server started on " + port)
+	log.Printf("Server started on " + port)
 
 	// Channel to listen for interrupt signal
 	sigChan := make(chan os.Signal, 1)
@@ -52,7 +52,7 @@ func main() {
 	for {
 		conn, err := listener.Accept()
 		if err != nil {
-			log.Printf("failed to accept connection: %s", err.Error())
+			log.Printf("Failed to accept connection: %s", err.Error())
 			continue
 		}
 		go func(conn net.Conn) { // Create a new goroutine for each client
@@ -61,6 +61,7 @@ func main() {
 			c := <-clientChan // This now blocks *only* the current goroutine
 
 			if c != nil {
+				log.Printf("Number of allowed connections: %d", strcts.MaxConn)
 				log.Printf("Number of active connections: %d", len(r.Members))
 				go c.ReadInput()
 			}

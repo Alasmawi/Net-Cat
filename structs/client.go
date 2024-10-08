@@ -42,7 +42,9 @@ func (c *Client) ReadInput() {
 		msg = strings.Trim(msg, "\r\n")
 		msg = strings.TrimSpace(msg)
 
-		fmt.Printf("Messaged logged at %s from user <%s> with IP address <%s>: %s \n", time.Now().Format("2006-01-02 15:04"), c.nick, c.conn.RemoteAddr().String(), msg)
+		timeSent := time.Now().Format("2006-01-02 15:04")
+
+		fmt.Printf("Messaged logged at [%s] from user [%s] with IP address [%s]: %s \n", timeSent, c.nick, c.conn.RemoteAddr().String(), msg)
 
 		c.messages <- message{
 			timeSent: time.Now().Format("2006-01-02 15:04"),
@@ -53,5 +55,5 @@ func (c *Client) ReadInput() {
 }
 
 func (c *Client) msg(msg string) {
-	c.conn.Write([]byte("> " + msg + "\n"))
+	c.conn.Write([]byte("\n> " + msg + "\n"))
 }
